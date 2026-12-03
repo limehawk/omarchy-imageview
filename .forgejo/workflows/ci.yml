@@ -22,6 +22,10 @@ jobs:
       - name: Packages
         run: pacman -Syu --noconfirm --needed --disable-download-timeout base-devel git nodejs rust gtk4 libheif librsvg pkgconf jq perl-image-exiftool
 
+      # Arch puts exiftool in /usr/bin/vendor_perl, which only login shells add to PATH.
+      - name: Add Perl tools to PATH
+        run: echo /usr/bin/vendor_perl >> "$GITHUB_PATH"
+
       - uses: actions/checkout@v7
 
       - name: Test
