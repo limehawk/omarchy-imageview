@@ -53,9 +53,17 @@ jobs:
           } > RELEASE_NOTES.md
           cat RELEASE_NOTES.md
 
+      # RELEASE_TOKEN is a real account's token (limehawk org secret): the job's own token would
+      # publish the release as "Ghost".
+      - name: Check release token
+        env:
+          FORGE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: '[ -n "$FORGE_TOKEN" ] || { echo "RELEASE_TOKEN is empty: set the limehawk org secret"; exit 1; }'
+
       - name: Publish release
         uses: actions/forgejo-release@v2
         with:
+          token: ${{ secrets.RELEASE_TOKEN }}
           direction: upload
           release-dir: dist
           release-notes-file: RELEASE_NOTES.md
